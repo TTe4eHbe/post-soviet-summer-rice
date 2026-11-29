@@ -1,0 +1,44 @@
+
+{
+  "surface": "#131412",
+  "surface_low": "#1c1c1a",
+  "surface_container": "#21211f",
+  "surface_high": "#2b2c2a",
+  "surface_highest": "#363734",
+
+  "on_surface": "#e4e2df",
+  "on_surface_variant": "#c8c6c3",
+  "outline": "#92918d",
+  "outline_variant": "#52524f",
+
+  "primary": "#c1cab5",
+  "on_primary": "#293123",
+  "primary_container": "#4c5544",
+  "on_primary_container": "#ffffff",
+  "primary_fixed_dim": "#c1cab5",
+  "inverse_primary": "#8c9780",
+
+  "secondary": "#c4c8bb",
+  "secondary_container": "#4f5349",
+  "on_secondary_container": "#ffffff",
+  "secondary_fixed_dim": "#c4c8bb",
+
+  "tertiary": "#bdcbaf",
+  "tertiary_container": "#49563f",
+  "tertiary_fixed_dim": "#bdcbaf",
+
+  "error": "#ffb4ab",
+  "error_container": "#a7060f",
+
+  "selection_bg": "#c1cab533",
+  "word_highlight": "#c4c8bb33",
+  "word_highlight_strong": "#bdcbaf33",
+
+  "cursor_block": "#c1cab5",
+  "cursor_beam": "#bdcbaf",
+  "cursor_underline": "#c4c8bb",
+
+  "git_added": "#c1cab5",
+  "git_modified": "#c4c8bb",
+  "git_deleted": "#ffb4ab"
+}

@@ -1,0 +1,83 @@
+[config]
+theme = "dark"
+contrast = 0.1
+
+[templates.bspwm]
+input_path  = '~/.config/matugen/templates/bspwm-colors.conf'
+output_path = '~/.config/matugen/bspwm-colors.conf'
+post_hook = 'fish ~/.config/matugen/bspwm-colors.conf'
+
+[templates.polybar]
+input_path  = '~/.config/matugen/templates/polybar-colors.ini'
+output_path = '~/.config/polybar/colors.ini'
+post_hook   = '$HOME/.config/polybar/launch.sh' 
+
+[templates.kitty]
+input_path  = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/themes/Matugen.conf'
+post_hook = "kitty +kitten themes --reload-in=all Matugen"
+
+[templates.dunst]
+input_path  = '~/.config/matugen/templates/dunst.conf'
+output_path = '~/.config/dunst/dunstrc'
+post_hook   = 'pkill -x dunst; setsid dunst >/dev/null 2>&1 &'
+
+[templates.rofi]
+input_path  = '~/.config/matugen/templates/rofi-colors.rasi'
+output_path = '~/.config/rofi/colors.rasi'
+
+[templates.neovim]
+input_path = "~/.config/matugen/templates/nvim-colors.json"
+output_path = "~/.cache/matugen/nvim-colors.json"
+post_hook = "pkill -SIGUSR1 nvim"
+
+[templates.telegram]
+input_path = '~/.config/matugen/templates/telegram.tdesktop-theme'
+output_path = '~/Documents/matugen.tdesktop-theme'
+
+[templates.starship]
+input_path = '~/.config/matugen/templates/starship.toml'
+output_path = '~/.config/starship.toml'
+
+[templates.cava]
+input_path = '~/.config/matugen/templates/cava-colors.ini'
+output_path = '~/.config/cava/themes/matugen-theme'
+post_hook = 'pkill -USR1 cava'
+
+[templates.obsidian]
+input_path = '~/.config/matugen/templates/obsidian.json'
+output_path = '~/Documents/MyFirstVault/.obsidian/snippets/matugen.css'
+
+# Kvantum
+[templates.kvantum_kvconfig]
+input_path = '~/.config/matugen/templates/kvantum-colors.kvconfig'
+output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
+
+[templates.kvantum_svg]
+input_path = '~/.config/matugen/templates/kvantum-colors.svg'
+output_path = '~/.config/Kvantum/matugen/matugen.svg'
+
+# gtk 
+[templates.gtk3]
+input_path = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/gtk-3.0/colors.css'
+post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-{{mode}}'
+
+[templates.gtk4]
+input_path = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/gtk-4.0/colors.css'
+post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
+
+# file manager
+[templates.yazi]
+input_path = '~/.config/matugen/templates/yazi-theme.toml'
+output_path = '~/.config/yazi/theme.toml'
+
+# Websites
+[templates.zen-userchrome]
+input_path = '~/.config/matugen/templates/zen-userchrome.css'
+output_path = '~/.config/zen/08a404yb.Default (release)/chrome/userChrome.css'
+
+[templates.zen-usercontent]
+input_path = './templates/zen-usercontent.css'
+output_path = '~/.config/zen/08a404yb.Default (release)/chrome/userContent.css'

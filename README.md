@@ -1,3 +1,8 @@
+<img width="1920" height="1080" alt="Double-border2" src="https://github.com/user-attachments/assets/66b342d7-14d6-4a76-ab8d-18ceb389ce99" />
+
+<img width="1920" height="1080" alt="Double-border1" src="https://github.com/user-attachments/assets/21713f83-88a3-412d-8a0d-cb33d7c0cf35" />
+
+
 
 for double borders install wmutils-git (Installed form AUR) that contains chwb2
 ----------------------------------------------------

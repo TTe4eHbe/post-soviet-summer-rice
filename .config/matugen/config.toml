@@ -7,6 +7,11 @@ input_path  = '~/.config/matugen/templates/bspwm-colors.conf'
 output_path = '~/.config/matugen/bspwm-colors.conf'
 post_hook = 'fish ~/.config/matugen/bspwm-colors.conf'
 
+# double borders for bspwm
+[templates.doubleborder]
+input_path = '~/.config/matugen/templates/doubleborder-colors.sh'
+output_path = '~/.config/matugen/doubleborder-colors-output.sh'
+
 [templates.polybar]
 input_path  = '~/.config/matugen/templates/polybar-colors.ini'
 output_path = '~/.config/polybar/colors.ini'

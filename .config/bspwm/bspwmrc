@@ -65,6 +65,10 @@ run() {
 # последние обои | recent wallpaper
 ~/.fehbg &
 
+# скрипт для двойных границ / double borders
+pgrep -f "bspwm/2bspwm" >/dev/null || ~/.config/bspwm/2bspwm &
+
+
 # Run polybar
 # ~/.config/polybar/launch.sh
 polybar-msg cmd restart 2>/dev/null || ~/.config/polybar/launch.sh

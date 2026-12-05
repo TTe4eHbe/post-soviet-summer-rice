@@ -1,0 +1,45 @@
+#!/bin/sh
+# двойная рамка через chwb2, цвета из matugen
+# основа: neeasade/dotfiles
+
+COLORS="$HOME/.config/matugen/doubleborder-colors-output.sh"
+
+bspwindows() {
+    case "${1:-active}" in
+        active)
+            bspc query -N -n .local.descendant_of.window.leaf.!fullscreen
+            ;;
+        inactive)
+            bspc query -N -n .local.!descendant_of.window.leaf.!fullscreen
+            ;;
+    esac
+}
+
+apply() {
+    # запасные цвета, если файла от matugen нет
+    border_color_in_normal=444444
+    border_color_out_normal=eeeeee
+    border_color_in_focused=888888
+    border_color_out_focused=dddddd
+    [ -r "$COLORS" ] && . "$COLORS"
+
+    bw=$(bspc config border_width)
+    w_out=3
+    w_in=$((bw - w_out))
+
+    focused=$(bspwindows active)
+    inactive=$(bspwindows inactive)
+
+    [ -n "$focused" ] && chwb2 \
+        -I "$border_color_in_focused" -O "$border_color_out_focused" \
+        -i "$w_in" -o "$w_out" $focused 2>/dev/null
+    [ -n "$inactive" ] && chwb2 \
+        -I "$border_color_in_normal" -O "$border_color_out_normal" \
+        -i "$w_in" -o "$w_out" $inactive 2>/dev/null
+}
+
+apply
+
+bspc subscribe node_state node_geometry node_focus | while read -r _; do
+    apply
+done

@@ -20,7 +20,7 @@ window {
     fullscreen: false;
     width: 450px;
     height: 360px;
-    border: 2px;
+    border: 1px;
     border-radius: 0px;
     border-color: @primary-fixed;
     background-color: @surface;

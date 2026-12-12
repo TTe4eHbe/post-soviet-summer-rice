@@ -1,0 +1,5 @@
+export BSPWM_SOCKET="/run/user/$(id -u)/bspwm-socket"
+export QT_QPA_PLATFORMTHEME=qt5ct
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+export XCURSOR_THEME=plan9
+export XCURSOR_SIZE=24

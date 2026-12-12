@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+wall_dir="$HOME/Pictures/Wallpapers"
+cache="$HOME/.cache/wallthumbs"
+mkdir -p "$cache"
+
+# Генерим превьюшки (только новые)
+while IFS= read -r -d '' img; do
+  name="${img##*/}"
+  thumb="$cache/$name"
+  [ -f "$thumb" ] || magick "$img" -thumbnail 400x "$thumb" 2>/dev/null || convert "$img" -thumbnail 400x "$thumb" 2>/dev/null
+done < <(find "$wall_dir" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) -print0)
+
+# rofi grid с картинками (встроенная тема, не зависит от твоих .rasi)
+pick=$(find "$wall_dir" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) |
+  while IFS= read -r f; do
+    printf '%s\x00icon\x1f%s/%s\n' "$f" "$cache" "${f##*/}"
+ done | rofi -dmenu -i -p wallpaper -show-icons -theme-str "
+    window { width: 60%; height: 75%; }
+    listview { columns: 3; lines: 3; }
+    element { padding: 0px; border-radius: 0px; }
+    element-icon { size: 240px; border-radius: 0px; }
+    element-text { enabled: false; }
+    element selected { background-color: #2a2f3a; }")
+
+[ -z "$pick" ] && exit 0
+
+# Обои + матуген (без пикера)
+feh --bg-fill "$pick"
+matugen image --source-color-index 0 "$pick" --type scheme-neutral

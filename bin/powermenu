@@ -1,0 +1,16 @@
+#!/bin/env bash
+
+up=$(uptime -p | sed 's/^up //')
+choice=$(printf "Lock\nLogout\nSuspend\nReboot\nShutdown" | rofi -m -1 -dmenu \
+  -p "uptime: $up" \
+  -l 5 \
+  -no-custom \
+  -theme-str 'entry { enabled: false; }')
+
+case "$choice" in
+  Lock) sh $HOME/bin/screen-lock ;;
+  Logout) pkill -KILL -u "$USER" ;;
+  Suspend) systemctl suspend && sh $HOME/bin/screen-lock ;;
+  Reboot) systemctl reboot ;;
+  Shutdown) systemctl poweroff ;;
+esac

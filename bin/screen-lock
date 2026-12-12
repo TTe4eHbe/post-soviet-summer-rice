@@ -1,0 +1,70 @@
+#!/bin/sh
+
+RUNDIR="${XDG_RUNTIME_DIR:-/tmp}"
+TEMP_IMAGE="$RUNDIR/i3lock-$(id -u).jpg"
+TEMP_LAYOUT="$RUNDIR/lockerpreviouskeymap-$(id -u)"
+
+# Твои цвета Tokyo Night
+bg=#1a1b26
+fg=#c0caf5
+ring=#15161e
+wrong=#f7768e
+date=#c0caf5
+verify=#9ece6a 
+
+restore_previous_keymap() {
+    if [ -f "$TEMP_LAYOUT" ]; then
+        previous_layout=$(cat "$TEMP_LAYOUT")
+        setxkbmap -layout "$previous_layout"
+        rm -f "$TEMP_LAYOUT"
+    fi
+}
+
+get_screen_resolution() {
+    resolution=$(xrandr | grep '\*' | awk '{print $1}' | head -n1)
+    SCREEN_WIDTH=$(echo $resolution | cut -d'x' -f1)
+    SCREEN_HEIGHT=$(echo $resolution | cut -d'x' -f2)
+}
+
+calculate_positions() {
+    CENTER_X=$((SCREEN_WIDTH * 25 / 100))
+    TIME_Y=$((SCREEN_HEIGHT * 36 / 100))
+    DATE_Y=$((SCREEN_HEIGHT * 42 / 100))
+    IND_Y=$((SCREEN_HEIGHT * 56 / 100))
+    GREETER_Y=$((SCREEN_HEIGHT * 72 / 100))
+    VERIF_Y=$((SCREEN_HEIGHT * 76 / 100))
+    WRONG_Y=$((SCREEN_HEIGHT * 76 / 100))
+
+    SCALE_FACTOR=$(echo "scale=2; sqrt(($SCREEN_WIDTH * $SCREEN_HEIGHT) / (1920 * 1080))" | bc)
+    TIME_SIZE=$(echo "140 * $SCALE_FACTOR" | bc | cut -d. -f1)
+    DATE_SIZE=$(echo "45 * $SCALE_FACTOR" | bc | cut -d. -f1)
+    TEXT_SIZE=$(echo "23 * $SCALE_FACTOR" | bc | cut -d. -f1)
+    RADIUS=$(echo "30 * $SCALE_FACTOR" | bc | cut -d. -f1)
+    RING_WIDTH=$(echo "60 * $SCALE_FACTOR" | bc | cut -d. -f1)
+}
+
+save_current_keymap
+setxkbmap -layout us
+get_screen_resolution
+calculate_positions
+
+maim -d 0.3 -u "$TEMP_IMAGE"
+magick "$TEMP_IMAGE" -blur 5x4 "$TEMP_IMAGE"
+
+i3lock -n --force-clock -i "$TEMP_IMAGE" -e --indicator \
+    --radius=$RADIUS --ring-width=$RING_WIDTH --inside-color=$bg \
+    --ring-color=$ring --insidever-color=$verify --ringver-color=$verify \
+    --insidewrong-color=$wrong --ringwrong-color=$wrong --line-uses-inside \
+    --keyhl-color=$verify --separator-color=$verify --bshl-color=$verify \
+    --time-str="%H:%M" --time-size=$TIME_SIZE --date-str="%a, %d %b" \
+    --date-size=$DATE_SIZE --verif-text="Verifying Password..." --wrong-text="Wrong Password!" \
+    --noinput-text="" --greeter-text="Type the password to Unlock" --ind-pos="$CENTER_X:$IND_Y" \
+    --time-font="Fira Code:style=Bold" --date-font="Fira Code" --verif-font="Fira Code" \
+    --greeter-font="Fira Code" --wrong-font="Fira Code" --verif-size=$TEXT_SIZE \
+    --greeter-size=$TEXT_SIZE --wrong-size=$TEXT_SIZE --time-pos="$CENTER_X:$TIME_Y" \
+    --date-pos="$CENTER_X:$DATE_Y" --greeter-pos="$CENTER_X:$GREETER_Y" --wrong-pos="$CENTER_X:$WRONG_Y" \
+    --verif-pos="$CENTER_X:$VERIF_Y" --date-color=$date --time-color=$date \
+    --greeter-color=$fg --wrong-color=$wrong --verif-color=$verify \
+    --pointer=default --refresh-rate=0 --pass-media-keys --pass-volume-keys
+
+setxkbmap -layout us,ru -option ''

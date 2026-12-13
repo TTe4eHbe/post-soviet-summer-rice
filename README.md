@@ -13,6 +13,7 @@ This is my first time making open repository, so there are some flaws that I did
 - system (tray icons) - YAMIS - yet another monochrome icon set
 - cursor - I use plan9 cursor
 - xkb-switch - to switch keyboard layouts (~/bin/change_language.sh)
+- xidlehook - to block screen (~/.config/bspwm/bspwm, 98 line)
 - ... I will add soon if I will remember required files 
 ----------------------------------------------------
 This config uses matugen for dynamic theming. You need to have matugen installed and running to generate the palette, or you can change the colorscheme in colorschemes.lua

@@ -1,8 +1,7 @@
-<img width="1920" height="1080" alt="Double-border3" src="https://github.com/user-attachments/assets/a68c12b2-4c9f-43f0-acc1-e6181ccba5d0" />
+<img width="1920" height="1080" alt="2026-12-13_11-48" src="https://github.com/user-attachments/assets/2dee4c20-657c-4096-915c-783bf50bc549" />
+<img width="1920" height="1080" alt="2026-12-13_01-52" src="https://github.com/user-attachments/assets/53533f83-eeff-41a4-9b41-5a93c733e7aa" />
+<img width="1920" height="1080" alt="2026-12-13_01-49" src="https://github.com/user-attachments/assets/075a1624-6add-471d-9e6b-701ac18b11a9" />
 
-<img width="1920" height="1080" alt="Double-border2" src="https://github.com/user-attachments/assets/66b342d7-14d6-4a76-ab8d-18ceb389ce99" />
-
-<img width="1920" height="1080" alt="Double-border1" src="https://github.com/user-attachments/assets/21713f83-88a3-412d-8a0d-cb33d7c0cf35" />
 
 
 This is my first time making open repository, so there are some flaws that I didn't find yet because I'm noob at git and at file configuration.

@@ -4,7 +4,7 @@ RUNDIR="${XDG_RUNTIME_DIR:-/tmp}"
 TEMP_IMAGE="$RUNDIR/i3lock-$(id -u).jpg"
 TEMP_LAYOUT="$RUNDIR/lockerpreviouskeymap-$(id -u)"
 
-# Твои цвета Tokyo Night
+# colors
 bg=#1a1b26
 fg=#c0caf5
 ring=#15161e

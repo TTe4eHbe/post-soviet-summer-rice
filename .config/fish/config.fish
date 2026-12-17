@@ -5,6 +5,8 @@ end
 starship init fish | source
 fish_add_path /opt/cuda/bin
 
+# new greeting
+set -g fish_greeting "Hello friend!"
 
 # Create aliass
 # Github and Dotfiles repo

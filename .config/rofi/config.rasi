@@ -20,18 +20,19 @@ window {
     fullscreen: false;
     width: 450px;
     height: 360px;
-    border: 1px;
+    border: 0px;
     border-radius: 0px;
     border-color: @primary-fixed;
     background-color: @surface;
-    padding: 3px;
+    padding: 5px;
     children: [mainbox];
 }
 
 mainbox {
     background-color: @surface;
-    border: 0px;
+    border: 2px;
     border-radius: 0px;
+    border-color: @primary-fixed;
     padding: 8px;
     spacing: 8px;
     children: [inputbar, listview];

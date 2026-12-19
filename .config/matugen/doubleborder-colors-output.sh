@@ -1,4 +1,0 @@
-border_color_in_normal=202120
-border_color_out_normal=121413
-border_color_in_focused=bacbbf
-border_color_out_focused=121413
